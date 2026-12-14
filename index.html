@@ -1,90 +1,49 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5eee5">
-  <title>My Virtual Wardrobe</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee5"><title>My Virtual Wardrobe</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">MV</span><span>my virtual wardrobe<small>YOUR PERSONAL STYLE SPACE</small></span></a>
-      <button id="signout" class="text-button hidden">Sign out</button>
-    </header>
+<div class="shell">
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">MV</span><span>my virtual wardrobe<small>YOUR PERSONAL STYLE SPACE</small></span></a><span class="local-tag">PRIVATE · THIS DEVICE</span></header>
+  <main>
+    <section id="landing-view" class="landing-view">
+      <div class="landing-card"><p class="eyebrow">✦ THE ART OF DRESSING ✦</p><h1>My Virtual<br><em>Wardrobe</em></h1><p class="landing-tagline">YOUR CLOTHES. YOUR STYLE. YOUR WORLD.</p><button id="enter-wardrobe" class="landing-button">ENTER MY WARDROBE <span>→</span></button></div>
+      <p class="landing-footer">EST. 2026 · YOUR PERSONAL DIGITAL CLOSET</p>
+    </section>
 
-    <main>
-      <section id="landing-view" class="landing-view">
-        <div class="landing-card">
-          <p class="eyebrow">✦ THE ART OF DRESSING ✦</p>
-          <h1>My Virtual<br><em>Wardrobe</em></h1>
-          <p class="landing-tagline">YOUR CLOTHES. YOUR STYLE. YOUR WORLD.</p>
-          <button id="enter-wardrobe" class="landing-button" type="button">ENTER MY WARDROBE <span>→</span></button>
-        </div>
-        <p class="landing-footer">EST. 2026 · YOUR PERSONAL DIGITAL CLOSET</p>
-      </section>
-      <section id="auth-view" class="auth-layout hidden">
-        <div class="intro">
-          <p class="eyebrow">A CLOSET THAT GROWS WITH YOU</p>
-          <h1>Your wardrobe,<br><em>your way.</em></h1>
-          <p class="muted">Keep your clothes in one private place, build outfits and get ready to try them on with AI.</p>
-          <div class="intro-note"><span>✦</span> Made for your everyday style</div>
-        </div>
-        <div class="panel auth-panel">
-          <p class="eyebrow">PRIVATE MEMBERS' CLOSET</p>
-          <h2 id="auth-heading">Welcome back</h2>
-          <p class="muted small" id="auth-copy">Sign in to open your personal wardrobe.</p>
-          <form id="auth-form">
-            <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-            <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required></label>
-            <button class="primary full" id="auth-submit" type="submit">Sign in</button>
-          </form>
-          <p class="switch-auth"><span id="switch-copy">New here?</span> <button id="switch-auth" class="inline-button">Create an account</button></p>
-          <p class="tiny muted">Your wardrobe is private to your account. Use a strong, unique password.</p>
-          <p id="auth-message" class="message" role="status"></p>
-        </div>
+    <section id="wardrobe-view" class="hidden">
+      <div class="welcome"><div><p class="eyebrow">YOUR PERSONAL CLOSET</p><h1>Style it <em>your way.</em></h1><p class="muted">Upload your clothes and try different styling ideas.</p></div><div class="welcome-stamp">✦<small>STYLE<br>YOURSELF</small></div></div>
+      <section class="panel upload-panel">
+        <div><p class="eyebrow">STEP 01 · YOUR CLOTHES</p><h2>Choose your outfit pieces</h2><p class="muted small">For this first test, upload one top and one bottom. Clear photos with a plain background work best.</p></div>
+        <form id="upload-form" class="upload-form">
+          <label>Top photo<input id="top-photo" type="file" accept="image/*" required></label>
+          <label>Bottom photo<input id="bottom-photo" type="file" accept="image/*" required></label>
+          <button class="primary" type="submit">Preview my outfit</button><p id="upload-message" class="message" role="status"></p>
+        </form>
       </section>
 
-      <section id="wardrobe-view" class="hidden">
-        <div class="welcome">
-          <div><p class="eyebrow">YOUR PERSONAL CLOSET</p><h1>Make room for <em>possibilities.</em></h1><p class="muted">Add what you own. Mix, match and find your next favourite outfit.</p></div>
-          <div class="welcome-stamp">✦<small>STYLE<br>YOURSELF</small></div>
+      <section class="styling-section">
+        <div class="section-heading"><div><p class="eyebrow">STEP 02 · STYLE IDEAS</p><h2>Try a different look</h2></div></div>
+        <div class="look-options" id="look-options">
+          <button class="look-option active" data-look="front-tuck"><b>01</b><span>Front tuck</span><small>Neat & casual</small></button>
+          <button class="look-option" data-look="loose"><b>02</b><span>Relaxed loose</span><small>Easy everyday</small></button>
+          <button class="look-option" data-look="half-tuck"><b>03</b><span>Half tuck</span><small>Effortlessly styled</small></button>
         </div>
-
-        <section class="panel upload-panel">
-          <div><p class="eyebrow">ADD TO YOUR WARDROBE</p><h2>A new favourite?</h2><p class="muted small">Upload a clear photo of one clothing item. You can add new purchases whenever you like.</p></div>
-          <form id="upload-form" class="upload-form">
-            <label>Item name<input id="item-name" maxlength="60" placeholder="e.g. Pink striped top" required></label>
-            <div class="form-row">
-              <label>Category<select id="item-category"><option value="top">Top</option><option value="bottom">Bottom</option><option value="dress">Dress / One-piece</option><option value="outerwear">Outerwear</option><option value="shoes">Shoes</option><option value="accessory">Accessory</option></select></label>
-              <label>Photo<input id="item-photo" type="file" accept="image/*" required></label>
-            </div>
-            <button class="primary" type="submit">＋ Add clothing item</button>
-            <p id="upload-message" class="message" role="status"></p>
-          </form>
-        </section>
-
-        <section class="closet-section">
-          <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Your closet</h2></div><span id="item-count" class="count">0 items</span></div>
-          <div class="filters" id="filters">
-            <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="top">Tops</button><button class="filter" data-filter="bottom">Bottoms</button><button class="filter" data-filter="dress">Dresses</button><button class="filter" data-filter="outerwear">Outerwear</button><button class="filter" data-filter="shoes">Shoes</button><button class="filter" data-filter="accessory">Accessories</button>
+        <div class="preview-layout">
+          <div class="preview-card"><div class="preview-head"><span class="eyebrow">OUTFIT PREVIEW</span><span class="preview-label" id="preview-label">FRONT TUCK</span></div>
+            <div class="outfit-stage" id="outfit-stage"><div class="garment top-garment" id="top-preview"><div class="placeholder">Your top<br>will appear here</div></div><div class="garment bottom-garment" id="bottom-preview"><div class="placeholder">Your bottom<br>will appear here</div></div></div>
+            <p class="preview-note">Prototype preview: your uploaded photos are arranged to test the outfit layout. Realistic invisible-mannequin AI styling is a later step.</p>
           </div>
-          <div id="closet-grid" class="closet-grid"><div class="empty-state"><span>✧</span><h3>Your closet is waiting</h3><p>Add your first clothing item above.</p></div></div>
-        </section>
-
-        <section class="panel tryon-panel">
-          <div><p class="eyebrow">THE FUN PART</p><h2>See the outfit on you</h2><p class="muted small">AI try-on will be connected after your private wardrobe is set up. It needs a secure AI service; we won't put an API secret in this website.</p></div>
-          <div class="tryon-steps"><span>01 <b>Choose clothes</b></span><span>02 <b>Add your full-body photo</b></span><span>03 <b>Generate your look</b></span></div>
-          <button class="secondary" id="tryon-info" type="button">How AI try-on will work</button>
-          <p id="tryon-message" class="message" role="status"></p>
-        </section>
+          <aside class="footwear-card"><p class="eyebrow">STEP 03 · OPTIONAL</p><h3>Your footwear</h3><label class="footwear-upload">Choose footwear photo<input id="shoe-photo" type="file" accept="image/*"></label><div id="shoe-preview" class="shoe-preview"><span>Footwear preview</span></div><button id="clear-shoes" class="text-button" type="button">Remove footwear</button></aside>
+        </div>
       </section>
-    </main>
-    <footer>MY VIRTUAL WARDROBE <span>·</span> A LITTLE SPACE FOR YOUR STYLE</footer>
-  </div>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+      <p class="privacy-note">Your photos stay in this browser on this device for this prototype. Clearing browser data may remove them.</p>
+    </section>
+  </main>
+  <footer>MY VIRTUAL WARDROBE <span>·</span> A LITTLE SPACE FOR YOUR STYLE</footer>
+</div>
+<script src="app.js"></script>
+</body></html>
